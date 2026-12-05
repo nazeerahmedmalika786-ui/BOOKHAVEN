@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOKHAVEN — Discover Your Next Chapter</title>
+<meta name="description" content="BOOKHAVEN — a curated online bookstore. Discover bestsellers, classics, and hidden gems.">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Google Fonts: serif (Playfair) + sans (Inter) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ VARIABLES ============ */
+:root {
+  --bg: #f8f4ec;
+  --bg-warm: #efe7d9;
+  --surface: #ffffff;
+  --forest: #1f3a2e;
+  --forest-dark: #142821;
+  --beige: #e8ddc9;
+  --charcoal: #2a2a2a;
+  --charcoal-soft: #3d3d3d;
+  --gold: #b8935a;
+  --gold-light: #d4b176;
+  --muted: #7a7168;
+  --border: rgba(31,58,46,0.12);
+  --border-strong: rgba(31,58,46,0.25);
+  --shadow-sm: 0 4px 12px rgba(31,58,46,0.06);
+  --shadow: 0 12px 32px rgba(31,58,46,0.1);
+  --shadow-lg: 0 24px 60px rgba(31,58,46,0.16);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--charcoal);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input { font-family: inherit; }
+::selection { background: var(--gold-light); color: var(--forest-dark); }
+
+/* ============ TYPOGRAPHY ============ */
+h1,h2,h3,h4,h5 { font-family: var(--font-serif); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  color: var(--forest);
+  margin-bottom: 1rem;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+
+/* ============ NAVBAR ============ */
+.bh-nav {
+  padding: 1.4rem 0;
+  transition: all var(--transition);
+  background: transparent;
+  z-index: 1030;
+}
+.bh-nav.scrolled {
+  background: rgba(248,244,236,0.96);
+  backdrop-filter: blur(20px);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--forest) !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.brand-mark {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--bg-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: var(--font-sans);
+}
+.navbar-nav .nav-link {
+  color: var(--charcoal);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.5rem 0 !important;
+  position: relative;
+  transition: color var(--transition);
+}
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+.navbar-nav .nav-link:hover { color: var(--forest); }
+.navbar-nav .nav-link:hover::after { width: 70%; }
+.nav-icon-btns { display: flex; align-items: center; gap: 0.4rem; }
+.icon-btn {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest);
+  position: relative;
+  transition: all var(--transition);
+}
+.icon-btn:hover { background: rgba(31,58,46,0.08); }
+.icon-btn svg { width: 20px; height: 20px; stroke-width: 1.8; }
+.icon-badge {
+  position: absolute;
+  top: 4px; right: 4px;
+  min-width: 18px; height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+}
+.navbar-toggler {
+  border: none;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: none !important;
+}
+.toggler-bar { display: block; width: 24px; height: 1.5px; background: var(--forest); }
+
+/* Search panel */
+.search-panel {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: var(--bg);
+  z-index: 2000;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--border);
+  transform: translateY(-100%);
+  transition: transform var(--transition);
+  box-shadow: var(--shadow-lg);
+}
+.search-panel.open { transform: translateY(0); }
+.search-input {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  padding: 1rem 3rem 1rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--border-strong);
+  color: var(--forest);
+  outline: none;
+}
+.search-input::placeholder { color: var(--muted); font-style: italic; }
+.search-close {
+  position: absolute;
+  top: 2rem; right: 2rem;
+  font-size: 1.5rem;
+  color: var(--forest);
+  padding: 0.5rem;
+}
+
+/* ============ HERO ============ */
+.hero {
+  padding: 9rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(184,147,90,0.14), transparent 45%),
+    radial-gradient(circle at 15% 90%, rgba(31,58,46,0.06), transparent 50%),
+    var(--bg);
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.hero-title {
+  font-size: clamp(2.6rem, 6.5vw, 5.8rem);
+  line-height: 1.02;
+  color: var(--forest);
+  margin-bottom: 1.8rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.hero-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--charcoal-soft);
+  max-width: 480px;
+  margin-bottom: 2.2rem;
+  line-height: 1.7;
+}
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.btn-primary-bh {
+  background: var(--forest);
+  color: var(--bg);
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--forest);
+}
+.btn-primary-bh:hover {
+  background: var(--forest-dark);
+  border-color: var(--forest-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(31,58,46,0.25);
+  color: var(--bg);
+}
+.btn-ghost-bh {
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--forest);
+  border: 1.5px solid var(--border-strong);
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+}
+.btn-ghost-bh:hover { border-color: var(--forest); background: var(--forest); color: var(--bg); }
+.hero-trust {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.hero-trust div strong {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--forest);
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+.hero-trust div span { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.03em; }
+
+/* Hero book stack */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+}
+.hero-book {
+  position: absolute;
+  box-shadow: var(--shadow-lg);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+  transition: transform var(--transition);
+}
+.hero-book img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-book--back {
+  width: 200px; height: 300px;
+  top: 8%; right: 5%;
+  transform: rotate(8deg);
+  animation: floatBook 7s ease-in-out infinite;
+  z-index: 1;
+}
+.hero-book--mid {
+  width: 220px; height: 330px;
+  bottom: 6%; left: 2%;
+  transform: rotate(-6deg);
+  animation: floatBook 7s ease-in-out infinite 1s;
+  z-index: 2;
+}
+.hero-book--main {
+  width: 280px; height: 420px;
+  transform: rotate(-2deg);
+  animation: floatBook 6s ease-in-out infinite 0.5s;
+  z-index: 3;
+  box-shadow: 0 40px 80px rgba(31,58,46,0.35);
+}
+@keyframes floatBook {
+  0%,100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-14px) rotate(var(--rot, 0deg)); }
+}
+.hero-book--back { --rot: 8deg; }
+.hero-book--mid { --rot: -6deg; }
+.hero-book--main { --rot: -2deg; }
+
+.hero-badge-float {
+  position: absolute;
+  background: var(--surface);
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--forest);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+  animation: floatBadge 5s ease-in-out infinite;
+}
+.hero-badge-float span.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.hero-badge-1 { top: 3%; left: 8%; }
+.hero-badge-2 { bottom: 8%; right: 0; animation-delay: 1.5s; }
+@keyframes floatBadge {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ============ SECTIONS ============ */
+.section { padding: 6rem 0; }
+.section-head { text-align: center; margin-bottom: 4rem; max-width: 640px; margin-left: auto; margin-right: auto; }
+.section-sub { color: var(--charcoal-soft); font-size: 1.02rem; }
+
+/* ============ CATEGORIES ============ */
+.categories { background: var(--surface); }
+.cat-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  display: flex;
+  align-items: flex-end;
+  transition: all var(--transition);
+  cursor: pointer;
+  background: var(--forest);
+}
+.cat-card img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--transition);
+}
+.cat-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(20,40,33,0.92) 0%, rgba(20,40,33,0.4) 50%, transparent 100%);
+}
+.cat-card:hover img { transform: scale(1.08); }
+.cat-content {
+  position: relative;
+  z-index: 2;
+  padding: 1.8rem;
+  color: var(--bg);
+  width: 100%;
+}
+.cat-content h3 { font-size: 1.5rem; color: #fff; margin-bottom: 0.3rem; }
+.cat-content p { font-size: 0.82rem; opacity: 0.85; margin-bottom: 0.8rem; letter-spacing: 0.03em; }
+.cat-explore {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: gap var(--transition);
+}
+.cat-card:hover .cat-explore { gap: 0.8rem; }
+
+/* ============ BOOKS GRID ============ */
+.books { background: var(--bg); }
+.books-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.filter-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.chip {
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--charcoal-soft);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: all var(--transition);
+}
+.chip:hover { border-color: var(--forest); color: var(--forest); }
+.chip.active { background: var(--forest); color: var(--bg); border-color: var(--forest); }
+.sort-select {
+  padding: 0.55rem 2.2rem 0.55rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface)
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231f3a2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>")
+    no-repeat right 0.9rem center;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--charcoal);
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.book-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  transition: all var(--transition);
+  border: 1px solid transparent;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: var(--border);
+}
+.book-cover-wrap {
+  position: relative;
+  aspect-ratio: 2/3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-warm);
+  margin-bottom: 1.2rem;
+  box-shadow: 0 8px 20px rgba(31,58,46,0.15);
+}
+.book-cover-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--transition);
+}
+.book-card:hover .book-cover-wrap img { transform: scale(1.05); }
+.book-badge {
+  position: absolute;
+  top: 0.7rem; left: 0.7rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: #fff;
+  z-index: 2;
+}
+.book-wishlist {
+  position: absolute;
+  top: 0.7rem; right: 0.7rem;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--charcoal);
+  z-index: 2;
+  transition: all var(--transition);
+  backdrop-filter: blur(4px);
+}
+.book-wishlist:hover { background: var(--gold); color: #fff; }
+.book-wishlist.active { background: var(--gold); color: #fff; }
+.book-wishlist svg { width: 16px; height: 16px; stroke-width: 2; }
+.book-wishlist.active svg { fill: #fff; }
+
+.book-cat-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.book-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--forest);
+  margin-bottom: 0.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.book-author { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.6rem; }
+.book-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
+}
+.book-rating span { color: var(--muted); margin-left: 0.3rem; }
+.book-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+.book-price { display: flex; align-items: baseline; gap: 0.4rem; }
+.price-current { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--forest); }
+.price-old { font-size: 0.8rem; color: var(--muted); text-decoration: line-through; }
+.btn-cart {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--bg);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.btn-cart:hover { background: var(--gold); color: #fff; }
+.btn-cart svg { width: 14px; height: 14px; }
+
+/* ============ SPOTLIGHT ============ */
+.spotlight {
+  background: var(--forest);
+  color: var(--bg);
+  padding: 7rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(184,147,90,0.18), transparent 60%);
+  pointer-events: none;
+}
+.spotlight-eyebrow { color: var(--gold-light); }
+.spotlight-title {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  color: var(--bg);
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+.spotlight-title em { color: var(--gold-light); font-style: italic; }
+.spotlight-sub { color: rgba(248,244,236,0.8); font-size: 1.02rem; margin-bottom: 2rem; line-height: 1.75; }
+.spotlight-book-cover {
+  position: relative;
+  z-index: 2;
+  max-width: 320px;
+  margin: 0 auto;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+  transform: rotate(-3deg);
+  transition: transform var(--transition);
+}
+.spotlight-book-cover:hover { transform: rotate(0) scale(1.02); }
+.spotlight-book-cover img { width: 100%; aspect-ratio: 2/3; object-fit: cover; }
+.spotlight-meta {
+  display: flex;
+  gap: 2rem;
+  margin: 1.5rem 0 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(248,244,236,0.15);
+}
+.spotlight-meta div strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--gold-light);
+}
+.spotlight-meta div span { font-size: 0.78rem; color: rgba(248,244,236,0.7); letter-spacing: 0.05em; }
+.btn-gold {
+  background: var(--gold);
+  color: var(--forest-dark);
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--gold);
+}
+.btn-gold:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(184,147,90,0.35);
+  color: var(--forest-dark);
+}
+
+/* ============ COLLECTIONS ============ */
+.collections { background: var(--surface); }
+.collection-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-warm);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: all var(--transition);
+}
+.collection-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+.collection-visual {
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  position: relative;
+}
+.collection-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--transition); }
+.collection-card:hover .collection-visual img { transform: scale(1.06); }
+.collection-body { padding: 1.8rem; flex: 1; display: flex; flex-direction: column; }
+.collection-body h3 { font-size: 1.35rem; color: var(--forest); margin-bottom: 0.5rem; }
+.collection-body p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.2rem; flex: 1; }
+.collection-body a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: gap var(--transition);
+}
+.collection-card:hover .collection-body a { gap: 0.8rem; color: var(--gold); }
+
+/* ============ WHY ============ */
+.why { background: var(--bg); }
+.why-item {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  transition: all var(--transition);
+}
+.why-item:hover { background: var(--surface); box-shadow: var(--shadow-sm); }
+.why-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(31,58,46,0.06);
+  color: var(--forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.3rem;
+  transition: all var(--transition);
+}
+.why-item:hover .why-icon { background: var(--forest); color: var(--gold-light); }
+.why-icon svg { width: 26px; height: 26px; stroke-width: 1.5; }
+.why-item h4 { font-size: 1.1rem; color: var(--forest); margin-bottom: 0.5rem; }
+.why-item p { font-size: 0.88rem; color: var(--muted); }
+
+/* ============ TESTIMONIALS ============ */
+.testimonials { background: var(--surface); }
+.testimonial-track {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 0.5s var(--transition);
+}
+.testimonial-card {
+  min-width: calc(33.333% - 1rem);
+  background: var(--bg-warm);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  flex-shrink: 0;
+}
+.testimonial-stars { color: var(--gold); margin-bottom: 1rem; font-size: 1rem; letter-spacing: 2px; }
+.testimonial-quote {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--charcoal);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+.testimonial-author { display: flex; align-items: center; gap: 0.9rem; }
+.testimonial-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.testimonial-author strong { display: block; font-size: 0.95rem; color: var(--forest); }
+.testimonial-author span { font-size: 0.8rem; color: var(--muted); }
+.slider-controls { display: flex; gap: 0.7rem; justify-content: center; margin-top: 2.5rem; }
+.slider-controls button {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  color: var(--forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+.slider-controls button:hover { background: var(--forest); border-color: var(--forest); color: var(--bg); }
+
+/* ============ NEWSLETTER ============ */
+.newsletter {
+  background: var(--forest);
+  color: var(--bg);
+  padding: 6rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.newsletter::before, .newsletter::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.newsletter::before {
+  top: -200px; left: -200px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(184,147,90,0.2), transparent 70%);
+}
+.newsletter::after {
+  bottom: -200px; right: -200px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(184,147,90,0.12), transparent 70%);
+}
+.newsletter-inner { position: relative; z-index: 2; text-align: center; max-width: 620px; margin: 0 auto; }
+.newsletter h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--bg);
+  margin-bottom: 1rem;
+}
+.newsletter h2 em { color: var(--gold-light); font-style: italic; }
+.newsletter p { color: rgba(248,244,236,0.8); margin-bottom: 2rem; }
+.newsletter-form {
+  display: flex;
+  gap: 0.6rem;
+  max-width: 500px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+.newsletter-form input {
+  flex: 1;
+  min-width: 220px;
+  padding: 1rem 1.4rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(248,244,236,0.2);
+  background: rgba(248,244,236,0.06);
+  color: var(--bg);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.newsletter-form input::placeholder { color: rgba(248,244,236,0.5); }
+.newsletter-form input:focus { border-color: var(--gold); }
+.newsletter-form button {
+  padding: 1rem 2rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--forest-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all var(--transition);
+}
+.newsletter-form button:hover { background: var(--gold-light); transform: translateY(-2px); }
+.newsletter-msg {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  min-height: 1.4em;
+}
+.newsletter-msg.error { color: #ffb4b4; }
+.newsletter-msg.success { color: var(--gold-light); }
+
+/* ============ INSTAGRAM ============ */
+.instagram { background: var(--surface); padding-bottom: 5rem; }
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.insta-item {
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  position: relative;
+  cursor: pointer;
+}
+.insta-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--transition); }
+.insta-item:hover img { transform: scale(1.1); }
+.insta-item::after {
+  content: '⌕';
+  position: absolute;
+  inset: 0;
+  background: rgba(31,58,46,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #fff;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.insta-item:hover::after { opacity: 1; }
+
+/* ============ FOOTER ============ */
+.footer {
+  background: var(--forest-dark);
+  color: rgba(248,244,236,0.75);
+  padding: 5rem 0 2rem;
+}
+.footer .brand { color: var(--bg) !important; }
+.footer .brand-mark { background: var(--gold); color: var(--forest-dark); }
+.footer-about { font-size: 0.9rem; margin: 1.2rem 0 1.8rem; max-width: 320px; line-height: 1.7; }
+.social-links { display: flex; gap: 0.6rem; }
+.social-links a {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(248,244,236,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+.social-links a:hover { background: var(--gold); border-color: var(--gold); color: var(--forest-dark); }
+.social-links svg { width: 16px; height: 16px; }
+.footer h5 {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bg);
+  margin-bottom: 1.3rem;
+  font-weight: 600;
+}
+.footer-links li { margin-bottom: 0.7rem; font-size: 0.88rem; }
+.footer-links a { color: rgba(248,244,236,0.7); transition: color var(--transition); }
+.footer-links a:hover { color: var(--gold-light); }
+.footer-bottom {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(248,244,236,0.1);
+  text-align: center;
+  font-size: 0.82rem;
+  color: rgba(248,244,236,0.5);
+}
+
+/* ============ CART SIDEBAR ============ */
+.cart-overlay {
+  position: fixed; inset: 0;
+  background: rgba(20,40,33,0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+  z-index: 1500;
+  backdrop-filter: blur(2px);
+}
+.cart-overlay.open { opacity: 1; pointer-events: auto; }
+.cart-sidebar {
+  position: fixed;
+  top: 0; right: 0;
+  height: 100vh;
+  width: 420px;
+  max-width: 100vw;
+  background: var(--bg);
+  z-index: 1600;
+  transform: translateX(100%);
+  transition: transform var(--transition);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -20px 0 60px rgba(0,0,0,0.2);
+}
+.cart-sidebar.open { transform: translateX(0); }
+.cart-head {
+  padding: 1.5rem 1.8rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cart-head h4 { font-family: var(--font-serif); font-size: 1.4rem; color: var(--forest); }
+.cart-head button { font-size: 1.4rem; color: var(--forest); padding: 0.3rem; }
+.cart-items { flex: 1; overflow-y: auto; padding: 1.2rem 1.8rem; }
+.cart-empty { text-align: center; color: var(--muted); padding: 3rem 1rem; font-style: italic; }
+.cart-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.cart-item img {
+  width: 60px; height: 90px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+}
+.cart-item-body { flex: 1; }
+.cart-item-body h5 { font-family: var(--font-serif); font-size: 0.95rem; color: var(--forest); margin-bottom: 0.15rem; }
+.cart-item-body p { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+.cart-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.cart-qty button {
+  width: 26px; height: 26px;
+  font-size: 0.85rem;
+  color: var(--forest);
+}
+.cart-qty span { padding: 0 0.6rem; font-size: 0.82rem; font-weight: 600; }
+.cart-item-price { font-family: var(--font-serif); font-weight: 700; color: var(--forest); font-size: 1rem; }
+.cart-item-remove { font-size: 0.72rem; color: var(--muted); text-decoration: underline; margin-top: 0.3rem; }
+.cart-item-remove:hover { color: #b03030; }
+.cart-foot {
+  padding: 1.5rem 1.8rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.cart-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+.cart-subtotal span { font-size: 0.88rem; color: var(--muted); }
+.cart-subtotal strong { font-family: var(--font-serif); font-size: 1.4rem; color: var(--forest); }
+.cart-checkout {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--transition);
+}
+.cart-checkout:hover { background: var(--forest-dark); }
+.cart-note { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 0.8rem; }
+
+/* ============ PRODUCT MODAL ============ */
+.bh-modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(20,40,33,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.bh-modal-overlay.open { opacity: 1; pointer-events: auto; }
+.bh-modal {
+  background: var(--bg);
+  border-radius: var(--radius-lg);
+  max-width: 860px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 0;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+}
+.bh-modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  font-size: 1.2rem;
+  color: var(--forest);
+  box-shadow: var(--shadow-sm);
+}
+.bh-modal-img {
+  background: var(--bg-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+}
+.bh-modal-img img { max-height: 400px; border-radius: 6px; box-shadow: var(--shadow); }
+.bh-modal-body { padding: 2.5rem 2.5rem 2.5rem 2rem; }
+.bh-modal-body .book-cat-tag { margin-bottom: 0.6rem; }
+.bh-modal-body h3 { font-size: 1.9rem; color: var(--forest); margin-bottom: 0.4rem; }
+.bh-modal-body .book-author { font-size: 1rem; margin-bottom: 1.2rem; }
+.bh-modal-body .book-rating { font-size: 0.9rem; margin-bottom: 1.2rem; }
+.bh-modal-desc { font-size: 0.94rem; color: var(--charcoal-soft); line-height: 1.7; margin-bottom: 1.5rem; }
+.bh-modal-price { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 1.5rem; }
+.bh-modal-price .price-current { font-size: 2rem; }
+.bh-modal-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+/* ============ TOAST ============ */
+.toast-msg {
+  position: fixed;
+  bottom: 2rem; left: 50%;
+  transform: translate(-50%, 200%);
+  background: var(--forest);
+  color: var(--bg);
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  z-index: 3000;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.toast-msg.show { transform: translate(-50%, 0); }
+
+/* ============ BACK TO TOP ============ */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--transition);
+  z-index: 1000;
+}
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+.back-to-top:hover { background: var(--gold); transform: translateY(-3px); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1199px) {
+  .hero { padding: 8rem 0 4rem; }
+}
+@media (max-width: 991px) {
+  .bh-nav .navbar-collapse {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .nav-icon-btns { margin-top: 1rem; justify-content: flex-start; }
+  .hero { padding: 7rem 0 3rem; }
+  .hero-visual { min-height: 420px; margin-top: 3rem; }
+  .hero-book--main { width: 220px; height: 330px; }
+  .hero-book--back, .hero-book--mid { width: 150px; height: 225px; }
+  .testimonial-card { min-width: calc(50% - 0.75rem); }
+  .insta-grid { grid-template-columns: repeat(2, 1fr); }
+  .bh-modal { grid-template-columns: 1fr; }
+  .bh-modal-img { padding: 2rem; }
+  .bh-modal-body { padding: 2rem; }
+}
+@media (max-width: 767px) {
+  .section { padding: 4rem 0; }
+  .section-head { margin-bottom: 2.5rem; }
+  .hero-trust { gap: 1.5rem; flex-wrap: wrap; }
+  .hero-trust div strong { font-size: 1.3rem; }
+  .testimonial-card { min-width: 100%; }
+  .books-toolbar { flex-direction: column; align-items: stretch; }
+  .sort-select { align-self: flex-start; }
+  .cart-sidebar { width: 100%; }
+  .spotlight-meta { gap: 1.5rem; flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn-primary-bh, .hero-cta .btn-ghost-bh { width: 100%; justify-content: center; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-form input, .newsletter-form button { width: 100%; }
+  .insta-grid { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 340px; }
+  .hero-book--main { width: 170px; height: 255px; }
+  .hero-book--back, .hero-book--mid { width: 120px; height: 180px; }
+  .hero-badge-float { font-size: 0.7rem; padding: 0.6rem 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg fixed-top bh-nav" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand" href="#home">
+      <span class="brand-mark">BH</span>
+      <span>BOOKHAVEN</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+      <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-4">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#books">Discover Books</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="#books">Best Sellers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#why">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-icon-btns">
+        <button class="icon-btn" id="openSearch" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="icon-btn" id="openWishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="icon-badge" id="wishCount" style="display:none">0</span>
+        </button>
+        <button class="icon-btn" id="openCart" aria-label="Shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="icon-badge" id="cartCount" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ SEARCH PANEL ============ -->
+<div class="search-panel" id="searchPanel">
+  <div class="container position-relative">
+    <button class="search-close" id="closeSearch" aria-label="Close search">✕</button>
+    <p style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">Search the collection</p>
+    <input type="text" class="search-input" id="searchInput" placeholder="Search by title, author, or category…">
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <span class="hero-eyebrow">Discover Your Next Chapter</span>
+        <h1 class="hero-title">EVERY BOOK<br>OPENS A <em>NEW WORLD.</em></h1>
+        <p class="hero-sub">Explore stories, discover knowledge, and find your next unforgettable read. Your next chapter begins here.</p>
+        <div class="hero-cta">
+          <a href="#books" class="btn-primary-bh">
+            Shop Books
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#collections" class="btn-ghost-bh">Explore Collections</a>
+        </div>
+        <div class="hero-trust">
+          <div><strong>2,500+</strong><span>Curated Titles</span></div>
+          <div><strong>4.9★</strong><span>Reader Rating</span></div>
+          <div><strong>48h</strong><span>Fast Delivery</span></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          <div class="hero-book hero-book--back">
+            <img src="./image/2.jpg" alt="The Alchemist book cover">
+          </div>
+          <div class="hero-book hero-book--mid">
+            <img src="./image/3.jpg" alt="Atomic Habits book cover">
+          </div>
+          <div class="hero-book hero-book--main">
+            <img src="./image/1.jpg" alt="The Psychology of Money book cover">
+          </div>
+          <div class="hero-badge-float hero-badge-1"><span class="dot"></span> Bestseller</div>
+          <div class="hero-badge-float hero-badge-2"><span class="dot"></span> Free Shipping $35+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section id="categories" class="section categories">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Browse by Genre</span>
+      <h2 class="section-title">Find Your <em>Favourite</em> Corner</h2>
+      <p class="section-sub">Every shelf has a story. Explore our hand-curated categories.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <a href="#books" class="cat-card" data-cat-link="fiction">
+          <img src="./image/4.avif" alt="Fiction books">
+          <div class="cat-content">
+            <h3>Fiction</h3>
+            <p>340 titles</p>
+            <span class="cat-explore">Explore →</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <a href="#books" class="cat-card" data-cat-link="business">
+          <img src="./image/5.avif" alt="Business books">
+          <div class="cat-content">
+            <h3>Business</h3>
+            <p>210 titles</p>
+            <span class="cat-explore">Explore →</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <a href="#books" class="cat-card" data-cat-link="self">
+          <img src="./image/6.avif" alt="Self development books">
+          <div class="cat-content">
+            <h3>Self Development</h3>
+            <p>280 titles</p>
+            <span class="cat-explore">Explore →</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <a href="#books" class="cat-card" data-cat-link="tech">
+          <img src="./image/7.jfif" alt="Technology books">
+          <div class="cat-content">
+            <h3>Technology</h3>
+            <p>180 titles</p>
+            <span class="cat-explore">Explore →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BESTSELLERS ============ -->
+<section id="books" class="section books">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our Best Sellers</span>
+      <h2 class="section-title">The Books <em>Everyone</em> Loves</h2>
+      <p class="section-sub">Timeless reads, fresh voices, and stories worth returning to.</p>
+    </div>
+
+    <div class="books-toolbar">
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-filter="all">All Books</button>
+        <button class="chip" data-filter="fiction">Fiction</button>
+        <button class="chip" data-filter="business">Business</button>
+        <button class="chip" data-filter="self">Self Development</button>
+        <button class="chip" data-filter="tech">Technology</button>
+      </div>
+      <select class="sort-select" id="sortSelect" aria-label="Sort books">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+      </select>
+    </div>
+
+    <div class="row g-4" id="booksGrid"><!-- populated by JS --></div>
+    <div class="text-center mt-5" id="noResults" style="display:none;color:var(--muted);font-style:italic;">
+      No books match your search. Try another keyword.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPOTLIGHT ============ -->
+<section class="spotlight">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 order-lg-2">
+        <div class="spotlight-book-cover">
+          <img src="./image/3.jpg" alt="Atomic Habits book cover">
+        </div>
+      </div>
+      <div class="col-lg-7 order-lg-1">
+        <span class="eyebrow spotlight-eyebrow">Editor's Pick</span>
+        <h2 class="spotlight-title">THE BOOK EVERYONE<br>IS <em>TALKING ABOUT.</em></h2>
+        <p class="spotlight-sub">"Atomic Habits" by James Clear is a masterclass in behaviour design — a practical, deeply researched guide to breaking bad patterns and building systems that make excellence inevitable.</p>
+        <div class="spotlight-meta">
+          <div><strong>4.9★</strong><span>Reader Rating</span></div>
+          <div><strong>#1</strong><span>NYT Bestseller</span></div>
+          <div><strong>320</strong><span>Pages</span></div>
+        </div>
+        <a href="#books" class="btn-gold">
+          Discover Book
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTIONS ============ -->
+<section id="collections" class="section collections">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Curated Collections</span>
+      <h2 class="section-title">Reading Lists for <em>Every</em> Mood</h2>
+      <p class="section-sub">Handpicked collections by our editors, for your next great chapter.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <a href="#books" class="collection-card">
+          <div class="collection-visual"><img src="./image/15.avif" alt="Entrepreneur books collection"></div>
+          <div class="collection-body">
+            <h3>Books for Entrepreneurs</h3>
+            <p>Strategy, mindset, and the stories behind great founders.</p>
+            <a href="#books">View Collection →</a>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="#books" class="collection-card">
+          <div class="collection-visual"><img src="./image/16.avif" alt="Personal growth collection"></div>
+          <div class="collection-body">
+            <h3>Personal Growth</h3>
+            <p>Habits, mindset shifts, and daily practices for a fuller life.</p>
+            <a href="#books">View Collection →</a>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="#books" class="collection-card">
+          <div class="collection-visual"><img src="./image/17.avif" alt="Must-read classics collection"></div>
+          <div class="collection-body">
+            <h3>Must-Read Classics</h3>
+            <p>The stories that shaped literature — and keep shaping readers.</p>
+            <a href="#books">View Collection →</a>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section id="why" class="section why">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why BookHaven</span>
+      <h2 class="section-title">A Bookstore Built for <em>Readers</em></h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="why-item">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <h4>Curated</h4>
+          <p>Hand-picked by editors.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="why-item">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <h4>Quality</h4>
+          <p>Premium editions.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="why-item">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h4>Secure</h4>
+          <p>Safe checkout.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="why-item">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <h4>Fast</h4>
+          <p>48h delivery.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="why-item">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></div>
+          <h4>Easy Returns</h4>
+          <p>30-day guarantee.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="why-item">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h4>Support</h4>
+          <p>Real readers, real help.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Reader Reviews</span>
+      <h2 class="section-title">What Readers Are <em>Saying</em></h2>
+    </div>
+    <div class="testimonial-slider" style="overflow:hidden">
+      <div class="testimonial-track" id="testimonialTrack">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"BookHaven feels like walking into the world's most beautiful library. Every recommendation has been a winner."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SM</div>
+            <div><strong>Sarah M.</strong><span>Verified Reader</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"The curation is unmatched. I discovered three new favourite authors in a single month."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JK</div>
+            <div><strong>James K.</strong><span>Verified Reader</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"Fast delivery, gorgeous packaging, and books that actually matter. This is my new default bookstore."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AL</div>
+            <div><strong>Amira L.</strong><span>Verified Reader</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"I love how the editors explain their picks. It feels less like shopping and more like a conversation."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">DR</div>
+            <div><strong>Daniel R.</strong><span>Verified Reader</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button id="prevTestimonial" aria-label="Previous review">‹</button>
+        <button id="nextTestimonial" aria-label="Next review">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <h2>GOOD STORIES DESERVE<br>TO BE <em>SHARED.</em></h2>
+      <p>Join our reading community and receive new arrivals, exclusive offers, and handpicked recommendations.</p>
+      <form class="newsletter-form" id="newsletterForm" novalidate>
+        <input type="email" id="newsletterEmail" placeholder="Enter your email address" aria-label="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="newsletter-msg" id="newsletterMsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="section instagram">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">@bookhaven</span>
+      <h2 class="section-title">Reading <em>Inspiration</em></h2>
+    </div>
+    <div class="insta-grid">
+      <div class="insta-item"><img src="./image/18.avif" alt="Bookshelf"></div>
+      <div class="insta-item"><img src="./image/19.avif" alt="Stack of books"></div>
+      <div class="insta-item"><img src="./image/20.avif" alt="Reading nook"></div>
+      <div class="insta-item"><img src="./image/21.avif" alt="Open book"></div>
+      <div class="insta-item"><img src="./image/22.avif" alt="Library aisle"></div>
+      <div class="insta-item"><img src="./image/23.avif" alt="Coffee and book"></div>
+      <div class="insta-item"><img src="./image/24.avif" alt="Reading lifestyle"></div>
+      <div class="insta-item"><img src="./image/25.avif" alt="Book collection"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact" class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="brand" href="#home">
+          <span class="brand-mark">BH</span>
+          <span>BOOKHAVEN</span>
+        </a>
+        <p class="footer-about">A curated online bookstore for readers who believe that the right book at the right time can change everything.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Shop</h5>
+        <ul class="footer-links">
+          <li><a href="#books">All Books</a></li>
+          <li><a href="#books">Best Sellers</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#books">New Arrivals</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Categories</h5>
+        <ul class="footer-links">
+          <li><a href="#books">Fiction</a></li>
+          <li><a href="#books">Business</a></li>
+          <li><a href="#books">Self Development</a></li>
+          <li><a href="#books">Technology</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h5>Customer Support</h5>
+        <ul class="footer-links">
+          <li>hello@bookhaven.com</li>
+          <li>+1 (555) 987-6543</li>
+          <li>Mon–Fri · 9am–6pm EST</li>
+          <li><a href="#">Shipping & Returns</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 BOOKHAVEN. Discover Your Next Chapter. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART SIDEBAR ============ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar" aria-label="Shopping cart">
+  <div class="cart-head">
+    <h4>Your Bag</h4>
+    <button id="closeCart" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+    <button class="cart-checkout" id="checkoutBtn">Checkout</button>
+    <p class="cart-note">This is a demo · no real payments processed</p>
+  </div>
+</aside>
+
+<!-- ============ PRODUCT MODAL ============ -->
+<div class="bh-modal-overlay" id="bookModal">
+  <div class="bh-modal" role="dialog" aria-label="Book details">
+    <button class="bh-modal-close" id="closeModal" aria-label="Close">✕</button>
+    <div class="bh-modal-img" id="modalImg"></div>
+    <div class="bh-modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast-msg" id="toast"></div>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+/* ============ BOOK DATA ============ */
+const BOOKS = [
+  { id: 'atomic-habits', title: 'Atomic Habits', author: 'James Clear', category: 'self', categoryLabel: 'Self Development', price: 14.99, oldPrice: 19.99, rating: 4.9, reviews: 2847, cover: './image/3.jpg', badge: 'Bestseller', desc: 'A revolutionary guide to building good habits and breaking bad ones. Clear distils the science of behaviour change into a practical system anyone can follow.' },
+  { id: 'rich-dad-poor-dad', title: 'Rich Dad Poor Dad', author: 'Robert Kiyosaki', category: 'business', categoryLabel: 'Business', price: 12.99, oldPrice: 16.99, rating: 4.7, reviews: 1923, cover: './image/8.jpg', badge: '', desc: 'What the rich teach their kids about money that the poor and middle class do not. A foundational text on financial literacy.' },
+  { id: 'psychology-of-money', title: 'The Psychology of Money', author: 'Morgan Housel', category: 'business', categoryLabel: 'Business', price: 15.99, oldPrice: 22.99, rating: 4.8, reviews: 3412, cover: './image/9.jpg', badge: 'Popular', desc: 'Timeless lessons on wealth, greed, and happiness. Housel explores how our behaviour with money is driven by emotion and story, not spreadsheet logic.' },
+  { id: 'deep-work', title: 'Deep Work', author: 'Cal Newport', category: 'self', categoryLabel: 'Self Development', price: 13.99, oldPrice: 18.99, rating: 4.6, reviews: 2180, cover: './image/10.jpg', badge: '', desc: 'Rules for focused success in a distracted world. Newport argues that the ability to concentrate without distraction is becoming increasingly rare — and therefore increasingly valuable.' },
+  { id: 'the-alchemist', title: 'The Alchemist', author: 'Paulo Coelho', category: 'fiction', categoryLabel: 'Fiction', price: 11.99, oldPrice: 0, rating: 4.8, reviews: 5210, cover: './image/11.jpg', badge: 'Classic', desc: 'A magical fable about following your dreams. Santiago, an Andalusian shepherd, journeys to Egypt in search of treasure — and finds wisdom far greater than gold.' },
+  { id: 'think-grow-rich', title: 'Think and Grow Rich', author: 'Napoleon Hill', category: 'business', categoryLabel: 'Business', price: 10.99, oldPrice: 14.99, rating: 4.5, reviews: 1892, cover: './image/12.jpg', badge: '', desc: 'The original manifesto of personal achievement. Hill studied the wealthiest people of his era to distil the principles that separate achievers from dreamers.' },
+  { id: 'zero-to-one', title: 'Zero to One', author: 'Peter Thiel', category: 'tech', categoryLabel: 'Technology', price: 14.49, oldPrice: 19.99, rating: 4.7, reviews: 1654, cover: './image/13.jpg', badge: '', desc: 'Notes on startups, or how to build the future. Thiel argues that real progress comes from going from zero to one — from creating entirely new things, not copying what works.' },
+  { id: 'ikigai', title: 'Ikigai', author: 'Hector Garcia', category: 'self', categoryLabel: 'Self Development', price: 12.49, oldPrice: 16.99, rating: 4.6, reviews: 2103, cover: './image/14.jpg', badge: '', desc: 'The Japanese secret to a long and happy life. Discover how the residents of Okinawa find purpose in everyday work, relationships, and routines.' }
+];
+
+const STORAGE_CART = 'bookhaven_cart_v1';
+const STORAGE_WISH = 'bookhaven_wish_v1';
+
+/* ============ STATE ============ */
+let cart = JSON.parse(localStorage.getItem(STORAGE_CART) || '{}');
+let wishlist = JSON.parse(localStorage.getItem(STORAGE_WISH) || '[]');
+let filterCategory = 'all';
+let sortBy = 'featured';
+let searchTerm = '';
+
+/* ============ HELPERS ============ */
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+const money = (n) => '$' + n.toFixed(2);
+
+function saveState() {
+  localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+  localStorage.setItem(STORAGE_WISH, JSON.stringify(wishlist));
+}
+
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ============ RENDER BOOKS ============ */
+function getFilteredBooks() {
+  let list = BOOKS.slice();
+  if (filterCategory !== 'all') list = list.filter(b => b.category === filterCategory);
+  if (searchTerm) {
+    const q = searchTerm.toLowerCase();
+    list = list.filter(b =>
+      b.title.toLowerCase().includes(q) ||
+      b.author.toLowerCase().includes(q) ||
+      b.categoryLabel.toLowerCase().includes(q)
+    );
+  }
+  switch (sortBy) {
+    case 'price-low': list.sort((a,b) => a.price - b.price); break;
+    case 'price-high': list.sort((a,b) => b.price - a.price); break;
+    case 'rating': list.sort((a,b) => b.rating - a.rating); break;
+  }
+  return list;
+}
+
+function starsHTML(rating) {
+  const full = Math.floor(rating);
+  const half = rating - full >= 0.5 ? 1 : 0;
+  return '★'.repeat(full) + (half ? '½' : '');
+}
+
+function renderBooks() {
+  const grid = $('#booksGrid');
+  const list = getFilteredBooks();
+  const noRes = $('#noResults');
+  grid.innerHTML = '';
+  if (list.length === 0) {
+    noRes.style.display = 'block';
+    return;
+  }
+  noRes.style.display = 'none';
+  list.forEach(b => {
+    const inWish = wishlist.includes(b.id);
+    const col = document.createElement('div');
+    col.className = 'col-6 col-md-4 col-lg-3';
+    col.innerHTML = `
+      <div class="book-card" data-id="${b.id}">
+        <div class="book-cover-wrap">
+          ${b.badge ? `<span class="book-badge">${b.badge}</span>` : ''}
+          <button class="book-wishlist ${inWish ? 'active' : ''}" data-wish="${b.id}" aria-label="Add to wishlist">
+            <svg viewBox="0 0 24 24" fill="${inWish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <img src="${b.cover}" alt="${b.title} by ${b.author}" loading="lazy" onerror="this.style.background='#e8ddc9'">
+        </div>
+        <p class="book-cat-tag">${b.categoryLabel}</p>
+        <h3 class="book-title">${b.title}</h3>
+        <p class="book-author">by ${b.author}</p>
+        <div class="book-rating">${starsHTML(b.rating)} <span>(${b.rating} · ${b.reviews.toLocaleString()})</span></div>
+        <div class="book-footer">
+          <div class="book-price">
+            <span class="price-current">${money(b.price)}</span>
+            ${b.oldPrice ? `<span class="price-old">${money(b.oldPrice)}</span>` : ''}
+          </div>
+          <button class="btn-cart" data-add="${b.id}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add
+          </button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(col);
+  });
+
+  // Click handlers
+  grid.querySelectorAll('.book-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-add]') || e.target.closest('[data-wish]')) return;
+      openBookModal(card.dataset.id);
+    });
+  });
+  grid.querySelectorAll('[data-add]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      addToCart(btn.dataset.add);
+    });
+  });
+  grid.querySelectorAll('[data-wish]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleWishlist(btn.dataset.wish);
+    });
+  });
+
+  // Stagger animation
+  if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.fromTo(grid.children, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out' });
+  }
+}
+
+/* ============ CART LOGIC ============ */
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  saveState();
+  updateCartUI();
+  showToast('Added to bag ✓');
+}
+function removeFromCart(id) {
+  delete cart[id];
+  saveState();
+  updateCartUI();
+}
+function updateQty(id, delta) {
+  cart[id] = (cart[id] || 0) + delta;
+  if (cart[id] <= 0) delete cart[id];
+  saveState();
+  updateCartUI();
+}
+function cartCountTotal() {
+  return Object.values(cart).reduce((a,b) => a+b, 0);
+}
+function cartSubtotal() {
+  let total = 0;
+  for (const id in cart) {
+    const book = BOOKS.find(b => b.id === id);
+    if (book) total += book.price * cart[id];
+  }
+  return total;
+}
+function updateCartUI() {
+  const count = cartCountTotal();
+  const badge = $('#cartCount');
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'flex' : 'none';
+
+  const items = $('#cartItems');
+  const entries = Object.entries(cart);
+  if (entries.length === 0) {
+    items.innerHTML = '<div class="cart-empty">Your bag is empty. Start exploring.</div>';
+  } else {
+    items.innerHTML = entries.map(([id, qty]) => {
+      const b = BOOKS.find(x => x.id === id);
+      if (!b) return '';
+      return `
+        <div class="cart-item">
+          <img src="${b.cover}" alt="${b.title}">
+          <div class="cart-item-body">
+            <h5>${b.title}</h5>
+            <p>${b.author}</p>
+            <div class="cart-qty">
+              <button data-qty="-1" data-id="${id}">−</button>
+              <span>${qty}</span>
+              <button data-qty="1" data-id="${id}">+</button>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div class="cart-item-price">${money(b.price * qty)}</div>
+            <button class="cart-item-remove" data-remove="${id}">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    items.querySelectorAll('[data-qty]').forEach(btn => {
+      btn.addEventListener('click', () => updateQty(btn.dataset.id, parseInt(btn.dataset.qty)));
+    });
+    items.querySelectorAll('[data-remove]').forEach(btn => {
+      btn.addEventListener('click', () => removeFromCart(btn.dataset.remove));
+    });
+  }
+  $('#cartSubtotal').textContent = money(cartSubtotal());
+}
+
+/* ============ WISHLIST ============ */
+function toggleWishlist(id) {
+  const idx = wishlist.indexOf(id);
+  if (idx >= 0) {
+    wishlist.splice(idx, 1);
+    showToast('Removed from wishlist');
+  } else {
+    wishlist.push(id);
+    showToast('Added to wishlist ♥');
+  }
+  saveState();
+  updateWishlistUI();
+  renderBooks();
+}
+function updateWishlistUI() {
+  const badge = $('#wishCount');
+  badge.textContent = wishlist.length;
+  badge.style.display = wishlist.length > 0 ? 'flex' : 'none';
+}
+
+/* ============ BOOK MODAL ============ */
+function openBookModal(id) {
+  const b = BOOKS.find(x => x.id === id);
+  if (!b) return;
+  $('#modalImg').innerHTML = `<img src="${b.cover}" alt="${b.title}">`;
+  $('#modalBody').innerHTML = `
+    <p class="book-cat-tag">${b.categoryLabel}</p>
+    <h3>${b.title}</h3>
+    <p class="book-author">by ${b.author}</p>
+    <div class="book-rating">${starsHTML(b.rating)} <span>(${b.rating} · ${b.reviews.toLocaleString()} reviews)</span></div>
+    <p class="bh-modal-desc">${b.desc}</p>
+    <div class="bh-modal-price">
+      <span class="price-current">${money(b.price)}</span>
+      ${b.oldPrice ? `<span class="price-old">${money(b.oldPrice)}</span>` : ''}
+    </div>
+    <div class="bh-modal-actions">
+      <button class="btn-primary-bh" id="modalAdd">
+        Add to Bag
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button class="btn-ghost-bh" id="modalWish">${wishlist.includes(b.id) ? '♥ Wishlisted' : '♥ Wishlist'}</button>
+    </div>
+  `;
+  $('#modalAdd').addEventListener('click', () => { addToCart(b.id); });
+  $('#modalWish').addEventListener('click', () => { toggleWishlist(b.id); openBookModal(b.id); });
+  $('#bookModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+$('#closeModal').addEventListener('click', () => {
+  $('#bookModal').classList.remove('open');
+  document.body.style.overflow = '';
+});
+$('#bookModal').addEventListener('click', (e) => {
+  if (e.target.id === 'bookModal') {
+    $('#bookModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+/* ============ CART SIDEBAR ============ */
+$('#openCart').addEventListener('click', () => {
+  $('#cartSidebar').classList.add('open');
+  $('#cartOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+$('#closeCart').addEventListener('click', closeCart);
+$('#cartOverlay').addEventListener('click', closeCart);
+function closeCart() {
+  $('#cartSidebar').classList.remove('open');
+  $('#cartOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('#checkoutBtn').addEventListener('click', () => {
+  if (cartCountTotal() === 0) { showToast('Your bag is empty'); return; }
+  showToast('Demo only — no real payment processed');
+});
+
+/* ============ WISHLIST BUTTON IN NAV ============ */
+$('#openWishlist').addEventListener('click', () => {
+  if (wishlist.length === 0) { showToast('Wishlist is empty — tap ♥ on any book'); return; }
+  const titles = wishlist.map(id => BOOKS.find(b => b.id === id)?.title).filter(Boolean);
+  showToast('Wishlist: ' + titles.join(', '));
+});
+
+/* ============ SEARCH ============ */
+$('#openSearch').addEventListener('click', () => {
+  $('#searchPanel').classList.add('open');
+  setTimeout(() => $('#searchInput').focus(), 300);
+});
+$('#closeSearch').addEventListener('click', () => {
+  $('#searchPanel').classList.remove('open');
+});
+$('#searchInput').addEventListener('input', (e) => {
+  searchTerm = e.target.value.trim();
+  renderBooks();
+  if (searchTerm) {
+    document.querySelector('#books').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    $('#searchPanel').classList.remove('open');
+    closeCart();
+    $('#bookModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+/* ============ FILTERS & SORT ============ */
+$('#filterChips').addEventListener('click', (e) => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  $$('#filterChips .chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  filterCategory = chip.dataset.filter;
+  renderBooks();
+});
+$('#sortSelect').addEventListener('change', (e) => {
+  sortBy = e.target.value;
+  renderBooks();
+});
+
+/* Category cards jump to books filtered */
+$$('[data-cat-link]').forEach(card => {
+  card.addEventListener('click', () => {
+    filterCategory = card.dataset.catLink;
+    $$('#filterChips .chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.filter === filterCategory);
+    });
+  });
+});
+
+/* ============ NEWSLETTER ============ */
+$('#newsletterForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = $('#newsletterEmail').value.trim();
+  const msg = $('#newsletterMsg');
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!re.test(email)) {
+    msg.className = 'newsletter-msg error';
+    msg.textContent = 'Please enter a valid email address.';
+    return;
+  }
+  msg.className = 'newsletter-msg success';
+  msg.textContent = '✓ Thank you! Welcome to the BookHaven community.';
+  $('#newsletterEmail').value = '';
+});
+
+/* ============ TESTIMONIAL SLIDER ============ */
+const tTrack = $('#testimonialTrack');
+const tCards = tTrack.querySelectorAll('.testimonial-card');
+let tIndex = 0;
+function tVisible() {
+  return window.innerWidth < 768 ? 1 : window.innerWidth < 992 ? 2 : 3;
+}
+function tUpdate() {
+  const vis = tVisible();
+  const max = Math.max(0, tCards.length - vis);
+  if (tIndex > max) tIndex = max;
+  const w = tCards[0].offsetWidth + 24;
+  tTrack.style.transform = `translateX(-${tIndex * w}px)`;
+}
+$('#nextTestimonial').addEventListener('click', () => {
+  const max = Math.max(0, tCards.length - tVisible());
+  tIndex = tIndex >= max ? 0 : tIndex + 1;
+  tUpdate();
+});
+$('#prevTestimonial').addEventListener('click', () => {
+  const max = Math.max(0, tCards.length - tVisible());
+  tIndex = tIndex <= 0 ? max : tIndex - 1;
+  tUpdate();
+});
+window.addEventListener('resize', tUpdate);
+
+/* ============ NAVBAR SCROLL + BACK TO TOP ============ */
+const nav = $('#mainNav');
+const backTop = $('#backToTop');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+  backTop.classList.toggle('visible', window.scrollY > 700);
+});
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* Close mobile menu on link click */
+$$('.navbar-nav .nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    const menu = $('#navMenu');
+    if (menu.classList.contains('show')) {
+      new bootstrap.Collapse(menu).hide();
+    }
+  });
+});
+
+/* ============ GSAP ANIMATIONS ============ */
+if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .from('.hero-eyebrow', { y: 20, opacity: 0, duration: 0.6 })
+    .from('.hero-title', { y: 40, opacity: 0, duration: 0.9 }, '-=0.3')
+    .from('.hero-sub', { y: 20, opacity: 0, duration: 0.6 }, '-=0.5')
+    .from('.hero-cta > *', { y: 20, opacity: 0, duration: 0.5, stagger: 0.1 }, '-=0.4')
+    .from('.hero-trust > div', { y: 20, opacity: 0, duration: 0.5, stagger: 0.1 }, '-=0.4')
+    .from('.hero-book', { scale: 0.8, opacity: 0, duration: 1, stagger: 0.15 }, '-=0.9')
+    .from('.hero-badge-float', { scale: 0, opacity: 0, duration: 0.5, stagger: 0.15 }, '-=0.3');
+
+  gsap.utils.toArray('.section-head').forEach(head => {
+    gsap.from(head.children, {
+      scrollTrigger: { trigger: head, start: 'top 85%' },
+      y: 25, opacity: 0, duration: 0.6, stagger: 0.1
+    });
+  });
+
+  gsap.from('.cat-card', {
+    scrollTrigger: { trigger: '#categories', start: 'top 70%' },
+    y: 40, opacity: 0, duration: 0.6, stagger: 0.1
+  });
+
+  gsap.from('.collection-card', {
+    scrollTrigger: { trigger: '#collections', start: 'top 70%' },
+    y: 40, opacity: 0, duration: 0.6, stagger: 0.1
+  });
+
+  gsap.from('.why-item', {
+    scrollTrigger: { trigger: '#why', start: 'top 75%' },
+    y: 30, opacity: 0, duration: 0.5, stagger: 0.07
+  });
+
+  gsap.from('.spotlight-book-cover', {
+    scrollTrigger: { trigger: '.spotlight', start: 'top 70%' },
+    scale: 0.85, opacity: 0, duration: 0.9, ease: 'power3.out'
+  });
+
+  gsap.from('.testimonial-card', {
+    scrollTrigger: { trigger: '.testimonials', start: 'top 75%' },
+    y: 30, opacity: 0, duration: 0.5, stagger: 0.08
+  });
+}
+
+/* ============ INIT ============ */
+renderBooks();
+updateCartUI();
+updateWishlistUI();
+</script>
+</body>
+</html>
